@@ -75,17 +75,23 @@ html {
 
 .body-content {
   display: flex;
+  position: relative;
 }
 
 .body-content .sidebar {
   height: 100vh;
-  overflow-y: scroll;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 20px;
   padding: 25px;
   background-color: var(--sidebar-bg);
-  width: 18%;
+  width: 13.5%;
+  position: fixed;
+  right: 0;
+  top: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--main-bg);
 }
 
 .title {
@@ -236,12 +242,13 @@ body:has(:target) .home {
 
 .mainbody {
   direction: ltr;
-  width: 100%;
+  width: 86.5%;
+  margin-right: 13.5%;
   padding: 32px;
   background-color: #f9fafb;
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
-  grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+  grid-template-rows: 0.5fr 0.5fr 0.8fr 0.8fr 1fr 1fr 1fr 1fr 1fr 1fr;
   gap: 25px 15px;
   grid-auto-flow: row;
   grid-template-areas:
@@ -329,6 +336,23 @@ body:has(:target) .home {
   justify-content: center;
   align-items: center;
   font-size: 14px;
+  position: relative;
+}
+
+.body-content #home .controls span.notification::before {
+  content: "2";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background-color: #fb2c36;
+  color: white;
+  border-radius: 50%;
+  top: -5px;
+  right: -5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
 }
 
 .body-content #home .controls span.search:hover {
@@ -501,6 +525,7 @@ h2.head {
   font-size: 18px;
   font-weight: 600;
   color: var(--main-maintext-color);
+  margin-bottom: 35px;
 }
 
 #activities .container hr {
@@ -554,7 +579,7 @@ a.footblue:hover {
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 10px;
+  gap: 20px;
 }
 
 #bills .bill-cards .bill-card {
@@ -563,7 +588,7 @@ a.footblue:hover {
   justify-content: center;
   align-items: center;
   gap: 5px;
-  width: calc(50% - 5px);
+  width: calc(50% - 10px);
   background-color: #f9fafb;
   border-radius: 10px;
   border: var(--main-cards-border);
@@ -639,6 +664,9 @@ a.headgrey:hover {
 #transactions .header {
   display: flex;
   justify-content: space-between;
+  width: 100%;
+}
+#transactions table {
   width: 100%;
 }
 #transactions table thead tr td {
