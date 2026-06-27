@@ -10,6 +10,10 @@
   --main-cards-border: 1px solid #e9ebee;
   --main-cards-hover-bg: #f5f6f8;
   --main-headercardcontrols-bg: #f9fafb;
+
+  --main-toggle-bg: #94a3b8;
+  --main-toggle-color: #ffffff;
+
   --main-headercardcontrols-hover-bg: #f3f4f6;
 
   --sidebar-maintext-color: black;
@@ -18,6 +22,7 @@
 
   --main-maintext-color: black;
   --main-sectext-color: #4a5565;
+  --main-sectext-bk-color: black;
   --main-grey-a-color: #6a7282;
   --main-grey-a-hover-color: black;
   --main-blue-a-color: #155dfc;
@@ -29,6 +34,40 @@
     0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
   --main-cards-bxshadow-lg:
     0 8px 16px 0 rgba(0, 0, 0, 0.2), 0 12px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+:has(#dark-mode-toggle:checked) {
+  --sidebar-bg: #1e293b;
+  --sidebar-selected-bg: #1e3a8a;
+  --sidebar-selected-border: 1px solid #2563eb;
+  --sidebar-hover-bg: #334155;
+
+  --main-bg: #0f172a;
+  --main-cards-bg: #1e293b;
+  --main-headercard-bg: radial-gradient(#1e293b, #0f172a);
+  --main-cards-border: 1px solid #334155;
+  --main-cards-hover-bg: #334155;
+  --main-headercardcontrols-bg: #1e293b;
+  --main-headercardcontrols-hover-bg: #334155;
+
+  --main-toggle-bg: #475569;
+  --main-toggle-color: #ffffff;
+
+  --sidebar-maintext-color: #f8fafc;
+  --sidebar-sectext-color: #94a3b8;
+
+  --main-maintext-color: #f8fafc;
+  --main-sectext-color: #94a3b8;
+  --main-sectext-bk-color: black;
+  --main-grey-a-color: #cbd5e1;
+  --main-grey-a-hover-color: #ffffff;
+
+  --main-cards-bxshadow-xs:
+    0 1px 2px 0 rgba(0, 0, 0, 0.5), 0 3px 5px 0 rgba(0, 0, 0, 0.4);
+  --main-cards-bxshadow-sm:
+    0 4px 8px 0 rgba(0, 0, 0, 0.5), 0 6px 20px 0 rgba(0, 0, 0, 0.4);
+  --main-cards-bxshadow-lg:
+    0 8px 16px 0 rgba(0, 0, 0, 0.6), 0 12px 20px 0 rgba(0, 0, 0, 0.5);
 }
 
 .clear-fix {
@@ -92,6 +131,7 @@ html {
   top: 0;
   scrollbar-width: thin;
   scrollbar-color: var(--main-bg);
+  scroll-behavior: smooth;
 }
 
 .title {
@@ -160,9 +200,9 @@ html {
 
 body:has(#home:target) .section.home,
 body:has(#transactions:target) .section.transactions,
-body:has(#balance:target) .section.balance,
-body:has(#savings:target) .section.savings,
-body:has(#bills:target) .section.bills {
+body:has(#bills:target) .section.bills,
+body:has(#budget:target) .section.budget,
+body:has(#overview:target) .section.overview {
   background-color: var(--sidebar-selected-bg);
   border: var(--sidebar-selected-border);
   > * {
@@ -245,10 +285,9 @@ body:has(:target) .home {
   width: 86.5%;
   margin-right: 13.5%;
   padding: 32px;
-  background-color: #f9fafb;
+  background-color: var(--main-bg);
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
-  grid-template-rows: 0.5fr 0.5fr 0.8fr 0.8fr 1fr 1fr 1fr 1fr 1fr 1fr;
   gap: 25px 15px;
   grid-auto-flow: row;
   grid-template-areas:
@@ -273,7 +312,7 @@ body:has(:target) .home {
   background-image: var(--main-headercard-bg);
   margin-bottom: 16px;
   padding: 24px;
-  border: 1px solid #e2e2e3;
+  border: var(--main-cards-border);
   border-radius: 15px;
   display: flex;
   flex-wrap: wrap;
@@ -311,6 +350,18 @@ body:has(:target) .home {
   gap: 12px;
 }
 
+.body-content #home .controls .right {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+}
+.body-content #home .controls .left {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
 .body-content #home .controls span.search {
   width: 40px;
   height: 40px;
@@ -323,6 +374,7 @@ body:has(:target) .home {
   justify-content: center;
   align-items: center;
   font-size: 14px;
+  cursor: pointer;
 }
 .body-content #home .controls span.notification {
   width: 40px;
@@ -337,6 +389,7 @@ body:has(:target) .home {
   align-items: center;
   font-size: 14px;
   position: relative;
+  cursor: pointer;
 }
 
 .body-content #home .controls span.notification::before {
@@ -373,9 +426,41 @@ body:has(:target) .home {
   border-radius: 10px;
   padding: 8px 16px;
   transition: box-shadow 0.2s;
+  cursor: pointer;
 }
 .body-content #home .controls .user:hover {
   box-shadow: var(--main-cards-bxshadow-xs);
+}
+
+#dark-mode-toggle {
+  display: none;
+}
+
+.toggle {
+  display: inline-block;
+  width: 20px;
+  height: 50px;
+  background: var(--main-toggle-bg);
+  border-radius: 10px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.toggle::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  background: var(--main-toggle-color);
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+
+#dark-mode-toggle:checked + .toggle::before {
+  transform: translateY(28px);
 }
 
 .body-content #home .controls .user .username {
@@ -405,7 +490,7 @@ body:has(:target) .home {
   border-radius: 10px;
 }
 
-.body-content .mainbody .card {
+.body-content .mainbody .main-card {
   background-color: var(--main-cards-bg);
   border: var(--main-cards-border);
   display: flex;
@@ -471,6 +556,14 @@ span.card-foot.red {
   border-radius: 10px;
   justify-content: space-between;
 }
+
+#activities .container .activity .data {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 #activities .container .activity .icon {
   width: 32px;
   height: 32px;
@@ -483,7 +576,7 @@ span.card-foot.red {
 #activities .container .activity .content h3 {
   font-size: 14px;
   font-weight: 700;
-  color: var(--main-maintext-color);
+  color: var(--main-sectext-bk-color);
 }
 #activities .container .activity .content span {
   font-size: 12px;
@@ -580,6 +673,7 @@ a.footblue:hover {
   justify-content: center;
   align-items: center;
   gap: 20px;
+  width: 100%;
 }
 
 #bills .bill-cards .bill-card {
@@ -589,7 +683,7 @@ a.footblue:hover {
   align-items: center;
   gap: 5px;
   width: calc(50% - 10px);
-  background-color: #f9fafb;
+  background-color: var(--main-bg);
   border-radius: 10px;
   border: var(--main-cards-border);
   padding: 12px;
@@ -669,11 +763,13 @@ a.headgrey:hover {
 #transactions table {
   width: 100%;
 }
-#transactions table thead tr td {
+#transactions table thead tr th {
   height: 45px;
+  color: var(--main-maintext-color);
+  text-align: right;
 }
 
-#transactions table thead tr.head td {
+#transactions table thead tr.head th {
   font-size: 14px;
   font-family: 600;
   border-bottom: var(--main-cards-border);
@@ -699,25 +795,110 @@ a.headgrey:hover {
   justify-content: center;
   align-items: center;
 }
+
 #transactions table tbody tr.green-green-green td.trans .image {
   background-color: #dbfce7;
   color: #016630;
 }
+#transactions table tbody tr.green-green-green td.bill-type span {
+  background-color: #d0fae5;
+  color: #009966;
+  padding: 0 10px;
+  border-radius: 10px;
+}
+#transactions table tbody tr.green-green-green td.condition span {
+  background-color: #d0fae5;
+  color: #009966;
+  padding: 0 10px;
+  border-radius: 10px;
+}
+#transactions table tbody tr.green-green-green td.price {
+  color: #009966;
+}
+
 #transactions table tbody tr.orange-green td.trans .image {
   background-color: #ffedd4;
   color: #f54900;
 }
+#transactions table tbody tr.orange-green td.bill-type span {
+  background-color: #ffedd4;
+  color: #f54900;
+  padding: 0 10px;
+  border-radius: 10px;
+}
+#transactions table tbody tr.orange-green td.condition span {
+  background-color: #d0fae5;
+  color: #009966;
+  padding: 0 10px;
+  border-radius: 10px;
+}
+
 #transactions table tbody tr.blue-green td.trans .image {
   background-color: #dbeafe;
   color: #155dfc;
 }
+#transactions table tbody tr.blue-green td.bill-type span {
+  background-color: #dbeafe;
+  color: #155dfc;
+  padding: 0 10px;
+  border-radius: 10px;
+}
+#transactions table tbody tr.blue-green td.condition span {
+  background-color: #d0fae5;
+  color: #009966;
+  padding: 0 10px;
+  border-radius: 10px;
+}
+
+#transactions table tbody tr.cyan-green td.trans .image {
+  background-color: #cefafe;
+  color: #0092b8;
+}
+#transactions table tbody tr.cyan-green td.bill-type span {
+  background-color: #cefafe;
+  color: #0092b8;
+  padding: 0 10px;
+  border-radius: 10px;
+}
+#transactions table tbody tr.cyan-green td.condition span {
+  background-color: #d0fae5;
+  color: #009966;
+  padding: 0 10px;
+  border-radius: 10px;
+}
+
 #transactions table tbody tr.purple-green td.trans .image {
   background-color: #f3e8ff;
   color: #6e11b0;
 }
-#transactions table tbody tr.red-yellow td.trans .image {
+#transactions table tbody tr.purple-green td.bill-type span {
   background-color: #f3e8ff;
   color: #6e11b0;
+  padding: 0 10px;
+  border-radius: 10px;
+}
+#transactions table tbody tr.purple-green td.condition span {
+  background-color: #d0fae5;
+  color: #009966;
+  padding: 0 10px;
+  border-radius: 10px;
+}
+
+#transactions table tbody tr.red-yellow td.trans .image {
+  background-color: #ffe2e2;
+  color: #e7000b;
+}
+#transactions table tbody tr.red-yellow td.bill-type span {
+  background-color: #ffe2e2;
+  color: #e7000b;
+  padding: 0 10px;
+  border-radius: 10px;
+}
+#transactions table tbody tr.red-yellow td.condition span {
+  background-color: #fef9c2;
+  color: #894b00;
+  padding: 0 10px;
+  border-radius: 10px;
 }
 
 #transactions table tbody tr td.trans .image img {
@@ -765,20 +946,1259 @@ a.headgrey:hover {
 
 #budget {
   grid-area: budget;
-  background-color: magenta;
+  justify-content: flex-start;
+}
+#budget .header {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+#budget .maincard {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  background-color: #eff4ff;
+  padding: 16px;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-radius: 15px;
+  gap: 5px;
+  margin-bottom: 16px;
+}
+
+#budget .maincard .row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+#budget .maincard .row .title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #155dfc;
+}
+#budget .maincard .row .title-grey {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--main-sectext-color);
+}
+#budget .maincard .row .total-cost {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1c398e;
+}
+#budget .maincard .row .remaining {
+  font-size: 18px;
+  font-weight: 600;
+  color: #00a63e;
+}
+#budget .maincard .row .used {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--main-sectext-color);
+}
+#budget .maincard .row .percentage {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--main-sectext-color);
+}
+#budget .maincard .total-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background-color: #e5e7eb;
+  position: relative;
+}
+#budget .maincard .total-bar::after {
+  content: "";
+  width: 82.5%;
+  height: 8px;
+  border-radius: 4px;
+  background-color: #5967ff;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+#budget .cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+#budget .cards .card {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 15px;
+  border: var(--main-cards-border);
+  background-color: var(--main-headercardcontrols-bg);
+  transition: box-shadow 0.2s background-color 0.2s transform 0.2s;
+}
+
+#budget .cards .card:hover {
+  box-shadow: var(--main-cards-bxshadow-xs);
+  background-color: var(--main-cards-hover-bg);
+  transform: translateY(-2px);
+}
+
+#budget .cards .card .icon {
+  width: calc(15% - 8px);
+}
+#budget .cards .card .icon span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 5px;
+}
+#budget .cards .card.orange .icon span {
+  background-color: #ffedd4;
+  color: #f54e07;
+}
+#budget .cards .card.red .icon span {
+  background-color: #fee2e2;
+  color: #e7000b;
+}
+#budget .cards .card.pink .icon span {
+  background-color: #fce7f3;
+  color: #e60076;
+}
+#budget .cards .card.green .icon span {
+  background-color: #dcfce7;
+  color: #00a63e;
+}
+
+#budget .cards .card .content {
+  width: calc(85% - 8px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#budget .cards .card .content span.head {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--main-maintext-color);
+  width: 50%;
+}
+#budget .cards .card .content span.head.end {
+  text-align: end;
+}
+#budget .cards .card .content span.grey {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--main-sectext-color);
+}
+#budget .cards .card .content span.green {
+  font-size: 12px;
+  font-weight: 500;
+  color: #166534;
+  background-color: #dcfce7;
+  text-align: center;
+  padding: 0 5px;
+  border-radius: 10px;
+}
+#budget .cards .card .content span.red {
+  font-size: 12px;
+  font-weight: 500;
+  color: #e7000b;
+  background-color: #fee2e2;
+  text-align: center;
+  padding: 0 5px;
+  border-radius: 10px;
+}
+#budget .cards .card .content span.yellow {
+  font-size: 12px;
+  font-weight: 500;
+  color: #92400e;
+  background-color: #fef3c7;
+  text-align: center;
+  padding: 0 5px;
+  border-radius: 10px;
+}
+
+#budget .cards .card .total-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background-color: #e5e7eb;
+  position: relative;
+}
+#budget .cards .card.orange .total-bar::after {
+  content: "";
+  width: 50%;
+  height: 8px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-radius: 4px;
+  background-color: #ff6900;
+}
+#budget .cards .card.red .total-bar::after {
+  content: "";
+  width: 100%;
+  height: 8px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-radius: 4px;
+  background-color: #e7000b;
+}
+#budget .cards .card.pink .total-bar::after {
+  content: "";
+  width: 80%;
+  height: 8px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-radius: 4px;
+  background-color: #e60076;
+}
+#budget .cards .card.green .total-bar::after {
+  content: "";
+  width: 86%;
+  height: 8px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-radius: 4px;
+  background-color: #00a63e;
 }
 
 #invsout {
   grid-area: invsout;
-  background-color: red;
+  justify-content: flex-start;
+  gap: 16px;
+}
+#invsout .header {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+#invsout .legend {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--main-sectext-color);
+  display: flex;
+  justify-content: space-between;
+  width: 25%;
+  align-self: center;
+}
+
+#invsout .legend .income {
+  position: relative;
+}
+
+#invsout .legend .income::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  position: absolute;
+  top: 3px;
+  right: -15px;
+  background-color: #10b981;
+}
+#invsout .legend .outcome {
+  position: relative;
+  margin-right: 40px;
+}
+
+#invsout .legend .outcome::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  position: absolute;
+  top: 3px;
+  right: -15px;
+  background-color: #ef4444;
+}
+
+#invsout .analytics {
+  width: 80%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: auto;
+}
+#invsout .analytics .analytic {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--main-sectext-color);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#invsout .analytics .analytic .indicator {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-direction: row-reverse;
+  gap: 5px;
+}
+#invsout .analytics .analytic .indicator .red {
+  background-color: #ef4444;
+  width: 16px;
+}
+#invsout .analytics .analytic .indicator .green {
+  background-color: #10b981;
+  width: 16px;
+}
+#invsout .analytics .analytic.one .indicator .red {
+  height: 42px;
+}
+#invsout .analytics .analytic.one .indicator .green {
+  height: 95px;
+}
+#invsout .analytics .analytic.two .indicator .red {
+  height: 45px;
+}
+#invsout .analytics .analytic.two .indicator .green {
+  height: 98px;
+}
+#invsout .analytics .analytic.three .indicator .red {
+  height: 38px;
+}
+#invsout .analytics .analytic .indicator .green {
+  height: 92px;
+}
+#invsout .analytics .analytic.four .indicator .red {
+  height: 45px;
+}
+#invsout .analytics .analytic.four .indicator .green {
+  height: 96px;
 }
 
 #overview {
   grid-area: overview;
-  background-color: wheat;
+  justify-content: space-evenly;
+}
+#overview .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+#overview .cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+#overview .cards .card {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  background-color: var(--main-headercardcontrols-bg);
+  width: 100%;
+  gap: 10px;
+  border-radius: 15px;
+  padding: 16px;
+}
+#overview .cards .card .icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#overview .cards .card .icon.blue {
+  background-color: #dbeafe;
+  color: #155dfc;
+}
+#overview .cards .card .icon.green {
+  background-color: #dbeafe;
+  color: #00a63e;
+}
+#overview .cards .card .icon.purple {
+  background-color: #f3e8ff;
+  color: #9810fa;
+}
+
+#overview .cards .card .content {
+  width: calc(80% - 5px);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+#overview .cards .card .content .info {
+  display: flex;
+  flex-direction: column;
+}
+
+#overview .cards .card .content .info .type {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--main-maintext-color);
+}
+#overview .cards .card .content .money {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--main-maintext-color);
+}
+#overview .cards .card .content .info .accnumber {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--main-sectext-color);
 }
 
 #payment {
   grid-area: payment;
-  background-color: cadetblue;
+}
+
+#payment .header {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+#payment .cards {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+}
+
+#payment .cards .flip-card {
+  width: 100%;
+  height: 210px;
+  border-radius: 15px;
+  perspective: 1200px;
+}
+
+#payment .cards .flip-card:hover .card {
+  transform: rotateY(180deg);
+}
+
+#payment .cards .flip-card .card {
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  position: relative;
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+}
+#payment .cards .flip-card .card .front,
+#payment .cards .flip-card .card .back {
+  position: absolute;
+  border-radius: 15px;
+
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+}
+
+#payment .cards .flip-card .card.dark-blue .front {
+  background-color: #372aac;
+}
+#payment .cards .flip-card .card.red .front {
+  background-color: #c70036;
+}
+#payment .cards .flip-card .card.blue .front {
+  background-color: #193cb8;
+}
+
+#payment .cards .flip-card .card .front .primary {
+  color: white;
+  padding: 6px 10px;
+  background-color: #ffffff24;
+  backdrop-filter: blur(4px);
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 700;
+  position: absolute;
+  top: 15px;
+  left: 15px;
+}
+
+#payment .cards .card .front .head {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+#payment .cards .card .front .head .ship {
+  width: 48px;
+  height: 32px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#payment .cards .card .front .head .ship .ship-int {
+  background-color: rgba(255, 255, 255, 0.6);
+  width: 24px;
+  height: 16px;
+  border-radius: 6px;
+}
+#payment .cards .card .front .head .icon {
+  width: 34px;
+  height: 30px;
+  color: white;
+  font-size: 30px;
+}
+
+#payment .cards .card .front .cardnum {
+  font-size: 20px;
+  font-weight: 600;
+  color: white;
+  margin-top: 32px;
+}
+#payment .cards .card .front .foot {
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-top: 8px;
+  width: 100%;
+}
+
+#payment .cards .card .front .foot .right {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+}
+#payment .cards .card .front .foot .left {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+}
+
+#payment .cards .card .front .foot .top {
+  font-size: 12px;
+  font-weight: 600;
+}
+#payment .cards .card .front .foot .bot {
+  font-size: 14px;
+  font-weight: 600;
+  justify-self: flex-end;
+}
+#payment .cards .card .front .foot .bot.green {
+  color: #00c950;
+}
+
+#payment .cards .flip-card .card .back {
+  background-image: linear-gradient(0deg, #081124, #0e1623);
+  transform: rotateY(180deg);
+  padding: 16px;
+}
+
+#payment .cards .flip-card .card .back .black {
+  background-image: linear-gradient(90deg, #000, #2b2b2b);
+  height: 40px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+#payment .cards .flip-card .card .back .signature {
+  color: #b0b3b7;
+  font-size: 10px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+#payment .cards .flip-card .card .back .cardnum {
+  width: 100%;
+  background-image: linear-gradient(90deg, #f8fafc, #e2e6e9);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  padding: 6px 8px;
+  color: black;
+  text-align: left;
+}
+
+#payment .cards .flip-card .card .back .cardnum span::after {
+  content: "";
+  background-image: linear-gradient(90deg, #e6e8ea, #dee2e6);
+  width: 75%;
+  height: 12px;
+  position: absolute;
+  top: calc(50% - 6px);
+  left: 60px;
+}
+
+#payment .cards .flip-card .card .back .cvv {
+  text-align: left;
+  color: #d1d5dc;
+  font-size: 12px;
+  font-weight: 400px;
+  margin-left: 15px;
+}
+#payment .cards .flip-card .card .back .cvvnum {
+  text-align: left;
+  background-color: #ffffff;
+  color: black;
+  font-size: 14px;
+  font-weight: 400px;
+  align-self: flex-end;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+/*xs*/
+@media screen and (max-width: 640px) {
+  .body-content .sidebar {
+    display: none;
+  }
+
+  .mainbody {
+    width: 100%;
+    margin: 0;
+    padding: 16px;
+    row-gap: 24px;
+    grid-auto-flow: row;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "home"
+      "balance"
+      "income"
+      "outcome"
+      "activities"
+      "transactions"
+      "bills"
+      "budget"
+      "invsout"
+      "overview"
+      "payment";
+  }
+
+  .title .logo {
+    width: 48px;
+    height: 48px;
+    font-size: 16px;
+  }
+
+  .title .info h1 {
+    font-size: 24px;
+  }
+  .title .info span {
+    font-size: 12px;
+  }
+
+  .body-content #home {
+    margin: 0px;
+    padding: 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+  }
+
+  .body-content #home .header {
+    display: flex;
+    align-items: center;
+    column-gap: 20px;
+  }
+
+  .body-content #home .header .connected {
+    font-size: 12px;
+    width: 90%;
+    position: absolute;
+    bottom: 10px;
+    left: 24px;
+    text-align: center;
+  }
+
+  .body-content #home .header .connected i {
+    font-size: 8px;
+  }
+
+  .body-content #home .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 24px;
+  }
+
+  .body-content #home .controls span.search {
+    width: 32px;
+    height: 32px;
+    border-radius: 12px;
+    font-size: 10px;
+  }
+  .body-content #home .controls span.notification {
+    width: 32px;
+    height: 32px;
+    border-radius: 12px;
+    font-size: 10px;
+  }
+
+  .body-content #home .controls span.notification::before {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    font-size: 8px;
+  }
+
+  .body-content #home .controls .user {
+    padding: 8px 12px;
+  }
+
+  .toggle {
+    width: 10px;
+    height: 40px;
+    border-radius: 10px;
+  }
+
+  .toggle::before {
+    top: 1.5px;
+    left: 1.5px;
+    width: 7px;
+    height: 7px;
+  }
+
+  .body-content #home .controls .user .username {
+    display: none;
+  }
+
+  .body-content #home .controls .user .image {
+    width: 32px;
+    height: 32px;
+  }
+
+  .body-content .mainbody .main-card {
+    padding: 32px;
+  }
+  span.card-content {
+    font-size: 30px;
+  }
+
+  #activities .container .activity .data {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  #activities .container .activity .icon {
+    font-size: 10px;
+  }
+
+  h2.head {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  #transactions {
+    overflow-x: auto;
+  }
+
+  #transactions table thead tr th {
+    height: 32px;
+  }
+
+  #transactions table thead tr.head th {
+    font-size: 12px;
+    font-family: 600;
+  }
+
+  #transactions table tbody tr td {
+    height: 60px;
+  }
+
+  #transactions table tbody tr td.trans .info span.name {
+    font-size: 12px;
+  }
+
+  #transactions table tbody tr td.date {
+    font-size: 12px;
+  }
+  #transactions table tbody tr td.price {
+    font-size: 12px;
+  }
+  #overview .cards .card .content {
+    width: calc(85% - 5px);
+  }
+}
+/*sm*/
+@media screen and (min-width: 640px) and (max-width: 768px) {
+  .body-content .sidebar {
+    display: none;
+  }
+
+  .mainbody {
+    width: 100%;
+    margin: 0;
+    padding: 16px;
+    row-gap: 24px;
+    grid-auto-flow: row;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "home"
+      "balance"
+      "income"
+      "outcome"
+      "activities"
+      "transactions"
+      "bills"
+      "budget"
+      "invsout"
+      "overview"
+      "payment";
+  }
+
+  .title .logo {
+    width: 48px;
+    height: 48px;
+    font-size: 16px;
+  }
+
+  .title .info h1 {
+    font-size: 24px;
+  }
+  .title .info span {
+    font-size: 12px;
+  }
+
+  .body-content #home .header .connected {
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .body-content #home .header .connected i {
+    font-size: 8px;
+  }
+
+  .body-content #home .controls span.search {
+    width: 32px;
+    height: 32px;
+    border-radius: 12px;
+    font-size: 10px;
+  }
+  .body-content #home .controls span.notification {
+    width: 32px;
+    height: 32px;
+    border-radius: 12px;
+    font-size: 10px;
+  }
+
+  .body-content #home .controls span.notification::before {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    font-size: 8px;
+  }
+
+  .body-content #home .controls .user {
+    padding: 8px 12px;
+  }
+
+  .toggle {
+    width: 15px;
+    height: 50px;
+    border-radius: 10px;
+  }
+
+  .toggle::before {
+    top: 3px;
+    left: 3px;
+    width: 10px;
+    height: 10px;
+  }
+
+  .body-content #home .controls .user .username .name {
+    font-size: 12px;
+  }
+  .body-content #home .controls .user .username .account {
+    display: none;
+  }
+
+  .body-content #home .controls .user .image {
+    width: 32px;
+    height: 32px;
+  }
+
+  .body-content .mainbody .main-card {
+    padding: 32px;
+  }
+  span.card-content {
+    font-size: 30px;
+  }
+
+  #activities .container .activity .data {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  #activities .container .activity .icon {
+    font-size: 10px;
+  }
+
+  h2.head {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  #transactions {
+    overflow-x: auto;
+  }
+
+  #transactions table thead tr th {
+    height: 32px;
+  }
+
+  #transactions table thead tr.head th {
+    font-size: 12px;
+    font-family: 600;
+  }
+
+  #transactions table tbody tr td {
+    height: 60px;
+  }
+
+  #transactions table tbody tr td.trans .info span.name {
+    font-size: 12px;
+  }
+
+  #transactions table tbody tr td.date {
+    font-size: 12px;
+  }
+  #transactions table tbody tr td.price {
+    font-size: 12px;
+  }
+  #overview .cards .card .content {
+    width: calc(85% - 5px);
+  }
+}
+/*md*/
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .body-content .sidebar {
+    width: 65px;
+    overflow: hidden;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 12px;
+  }
+
+  .body-content .sidebar .title .logo {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .body-content .sidebar .title .info {
+    display: none;
+  }
+
+  .sidebar .main-sections .section {
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sidebar .main-sections .section span {
+    display: none;
+  }
+
+  .body-content .sidebar .fast-actions .action {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+
+  .fast-actions .action span.text {
+    display: none;
+  }
+
+  .mainbody {
+    width: calc(100% - 65px);
+    margin-right: 65px;
+    grid-template-areas:
+      "home home home home home home home home home home home home"
+      "outcome outcome outcome outcome income income income income balance balance balance balance"
+      "invsout invsout invsout invsout invsout invsout activities activities activities activities activities activities"
+      "transactions transactions transactions transactions transactions transactions transactions transactions transactions transactions transactions transactions"
+      "overview overview overview overview overview overview bills bills bills bills bills bills"
+      "payment payment payment payment payment payment budget budget budget budget budget budget";
+  }
+
+  .title .logo {
+    width: 48px;
+    height: 48px;
+    font-size: 16px;
+  }
+
+  .body-content #home .header .connected {
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .body-content #home .header .connected i {
+    font-size: 8px;
+  }
+
+  .body-content #home .controls .user {
+    padding: 8px 12px;
+  }
+
+  .toggle {
+    width: 15px;
+    height: 50px;
+    border-radius: 10px;
+  }
+
+  .toggle::before {
+    top: 3px;
+    left: 3px;
+    width: 10px;
+    height: 10px;
+  }
+
+  .body-content #home .controls .user .image {
+    width: 32px;
+    height: 32px;
+  }
+
+  .body-content .mainbody .main-card {
+    padding: 24px;
+  }
+  span.card-content {
+    font-size: 24px;
+  }
+
+  #activities .container .activity {
+    position: relative;
+  }
+
+  #activities .container .activity .data {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  #activities .container .activity .data .content .action {
+    font-size: 11px;
+  }
+
+  #activities .container .activity span.type {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+  }
+
+  h2.head {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  #transactions {
+    overflow-x: auto;
+  }
+
+  #transactions table thead tr th {
+    height: 32px;
+  }
+
+  #transactions table thead tr.head th {
+    font-size: 12px;
+    font-family: 600;
+  }
+
+  #transactions table tbody tr td {
+    height: 60px;
+  }
+
+  #transactions table tbody tr td.trans .info span.name {
+    font-size: 12px;
+  }
+
+  #transactions table tbody tr td.date {
+    font-size: 12px;
+  }
+  #transactions table tbody tr td.price {
+    font-size: 12px;
+  }
+  #overview .cards .card .content {
+    width: calc(85% - 5px);
+  }
+
+  #payment .cards .flip-card .card .back .cardnum span::after {
+    width: 70%;
+  }
+}
+/*lg*/
+@media screen and (min-width: 1024px) and (max-width: 1280px) {
+  .body-content .sidebar {
+    width: 65px;
+    overflow: hidden;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 12px;
+  }
+
+  .body-content .sidebar .title .logo {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .body-content .sidebar .title .info {
+    display: none;
+  }
+
+  .sidebar .main-sections .section {
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sidebar .main-sections .section span {
+    display: none;
+  }
+
+  .body-content .sidebar .fast-actions .action {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+
+  .fast-actions .action span.text {
+    display: none;
+  }
+
+  .mainbody {
+    width: calc(100% - 65px);
+    margin-right: 65px;
+    grid-template-areas:
+      "home home home home home home home home home home home home"
+      "outcome outcome outcome outcome income income income income balance balance balance balance"
+      "invsout invsout invsout invsout invsout invsout activities activities activities activities activities activities"
+      "transactions transactions transactions transactions transactions transactions transactions transactions transactions transactions transactions transactions"
+      "overview overview overview overview overview overview bills bills bills bills bills bills"
+      "payment payment payment payment payment payment budget budget budget budget budget budget";
+  }
+
+  .title .logo {
+    width: 48px;
+    height: 48px;
+    font-size: 16px;
+  }
+
+  .body-content #home .header .connected {
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .body-content #home .header .connected i {
+    font-size: 8px;
+  }
+
+  .body-content #home .controls .user {
+    padding: 8px 12px;
+  }
+
+  .toggle {
+    width: 15px;
+    height: 50px;
+    border-radius: 10px;
+  }
+
+  .toggle::before {
+    top: 3px;
+    left: 3px;
+    width: 10px;
+    height: 10px;
+  }
+
+  .body-content #home .controls .user .image {
+    width: 32px;
+    height: 32px;
+  }
+
+  .body-content .mainbody .main-card {
+    padding: 24px;
+  }
+  span.card-content {
+    font-size: 24px;
+  }
+
+  #activities .container .activity {
+    position: relative;
+  }
+
+  #activities .container .activity .data {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  #activities .container .activity .data .content .action {
+    font-size: 11px;
+  }
+
+  #activities .container .activity span.type {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+  }
+
+  h2.head {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  #transactions {
+    overflow-x: auto;
+  }
+
+  #transactions table thead tr th {
+    height: 32px;
+  }
+
+  #transactions table thead tr.head th {
+    font-size: 12px;
+    font-family: 600;
+  }
+
+  #transactions table tbody tr td {
+    height: 60px;
+  }
+
+  #transactions table tbody tr td.trans .info span.name {
+    font-size: 12px;
+  }
+
+  #transactions table tbody tr td.date {
+    font-size: 12px;
+  }
+  #transactions table tbody tr td.price {
+    font-size: 12px;
+  }
+  #overview .cards .card .content {
+    width: calc(85% - 5px);
+  }
+  #payment .cards .flip-card .card .back .cardnum span::after {
+    width: 70%;
+  }
 }
